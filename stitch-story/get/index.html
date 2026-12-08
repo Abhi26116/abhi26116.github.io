@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stitch Story: Thread Sort</title>
+<meta name="description" content="A calm thread-sorting puzzle: every level stitches an original pixel-art picture. Free on iPhone, iPad and Android.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stitch Story: Thread Sort">
+<meta property="og:description" content="A calm thread-sorting puzzle: every level stitches an original pixel-art picture. Free on iPhone, iPad and Android.">
+<meta property="og:image" content="https://abhi26116.github.io/stitch-story/icon.png">
+<meta property="og:url" content="https://abhi26116.github.io/stitch-story/get/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://abhi26116.github.io/stitch-story/get/">
+<link rel="icon" href="https://abhi26116.github.io/stitch-story/icon.png">
+<script>
+// Phones go straight to their store, before the page draws. "?stay" keeps the page (for checking it on a phone).
+(function () {
+  var ua = navigator.userAgent || "";
+  var android = /Android/i.test(ua);  // first: an Android user agent always wins
+  var ios = !android && (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+  window.STORE = ios ? "ios" : android ? "android" : "";
+  if (window.STORE && !/[?&]stay(=|&|$)/.test(location.search))
+    location.replace(ios ? "https://apps.apple.com/app/id6835775378" : "https://play.google.com/store/apps/details?id=com.abhishek.stitchstory");
+})();
+</script>
+<style>
+  :root { --linen:#F3EADA; --cream:#FFF8EC; --ink:#4A352B; --rose:#DF5286; --wood-dark:#9C6B3C; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--linen); color:var(--ink);
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+         display:flex; justify-content:center; padding:24px 16px 40px; }
+  main { width:100%; max-width:440px; background:var(--cream); border-radius:28px; padding:28px 22px 26px;
+         box-shadow:0 10px 30px rgba(74,53,43,.18); text-align:center; border:3px dashed rgba(232,154,176,.7); }
+  .icon { width:112px; height:112px; border-radius:26px; display:block; margin:0 auto 10px;
+          box-shadow:0 6px 16px rgba(74,53,43,.2); }
+  .logo { font-weight:800; font-size:30px; color:var(--rose); margin:0 0 6px; letter-spacing:.5px; }
+  p { font-size:16px; line-height:1.45; margin:8px 0; }
+  .pick { font-weight:700; margin-top:18px; }
+  .button { display:block; width:100%; margin:12px 0 0; padding:16px 14px; border-radius:18px; font-size:18px;
+            font-weight:700; color:#fff; text-decoration:none; background:var(--wood-dark); box-shadow:0 5px 0 rgba(74,53,43,.18); }
+  .button.first { background:var(--rose); }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="https://abhi26116.github.io/stitch-story/icon.png" alt="Stitch Story">
+  <div class="logo">Stitch Story</div>
+  <p id="intro">A calm thread-sorting puzzle: every level stitches an original pixel-art picture. Free on iPhone, iPad and Android.</p>
+  <p class="pick" id="pick">Download it for your phone:</p>
+  <a class="button first" id="store1" href="https://apps.apple.com/app/id6835775378">Get it on the App Store</a>
+  <a class="button" id="store2" href="https://play.google.com/store/apps/details?id=com.abhishek.stitchstory">Get it on Google Play</a>
+</main>
+<script>
+const DATA = {"appStore":"https://apps.apple.com/app/id6835775378","play":"https://play.google.com/store/apps/details?id=com.abhishek.stitchstory","texts":{"en":{"get_intro":"A calm thread-sorting puzzle: every level stitches an original pixel-art picture. Free on iPhone, iPad and Android.","get_opening":"Opening the store…","get_pick":"Download it for your phone:","appstore":"Get it on the App Store","play":"Get it on Google Play"},"hi":{"get_intro":"एक सुकून भरी धागा-सॉर्ट पहेली: हर लेवल एक ओरिजिनल पिक्सेल-आर्ट तस्वीर सिलता है। iPhone, iPad और Android पर मुफ़्त।","get_opening":"स्टोर खुल रहा है…","get_pick":"अपने फ़ोन के लिए डाउनलोड करें:","appstore":"App Store से लें","play":"Google Play से लें"},"es":{"get_intro":"Un relajante puzle de ordenar hilos: cada nivel borda una imagen original de pixel art. Gratis en iPhone, iPad y Android.","get_opening":"Abriendo la tienda…","get_pick":"Descárgalo para tu teléfono:","appstore":"Descárgalo en App Store","play":"Descárgalo en Google Play"},"pt":{"get_intro":"Um quebra-cabeça relaxante de organizar linhas: cada fase borda uma imagem original em pixel art. Grátis para iPhone, iPad e Android.","get_opening":"Abrindo a loja…","get_pick":"Baixe para o seu celular:","appstore":"Baixe na App Store","play":"Baixe no Google Play"},"fr":{"get_intro":"Un puzzle relaxant de tri de fils : chaque niveau brode une image originale en pixel art. Gratuit sur iPhone, iPad et Android.","get_opening":"Redirection en cours…","get_pick":"Télécharge-le pour ton téléphone :","appstore":"Télécharger dans l'App Store","play":"Disponible sur Google Play"},"de":{"get_intro":"Ein entspannendes Faden-Sortierpuzzle: Jedes Level stickt ein originelles Pixel-Art-Bild. Kostenlos für iPhone, iPad und Android.","get_opening":"Weiterleitung …","get_pick":"Für dein Handy herunterladen:","appstore":"Im App Store laden","play":"Bei Google Play holen"},"ja":{"get_intro":"糸を仕分けるほっこりパズル。レベルごとにオリジナルのピクセルアートを刺しゅうします。iPhone・iPad・Androidで無料。","get_opening":"ストアを開いています…","get_pick":"お使いのスマホ用にダウンロード：","appstore":"App Storeで入手","play":"Google Playで入手"},"ko":{"get_intro":"실을 정리하는 힐링 퍼즐: 레벨마다 오리지널 픽셀 아트 그림을 수놓아요. iPhone, iPad, Android에서 무료.","get_opening":"스토어로 이동 중…","get_pick":"내 휴대폰용으로 다운로드:","appstore":"App Store에서 받기","play":"Google Play에서 받기"},"id":{"get_intro":"Puzzle santai menyortir benang: setiap level menjahit gambar pixel art orisinal. Gratis di iPhone, iPad, dan Android.","get_opening":"Membuka toko…","get_pick":"Unduh untuk ponselmu:","appstore":"Unduh di App Store","play":"Unduh di Google Play"},"tr":{"get_intro":"Rahatlatıcı bir iplik sıralama bulmacası: her bölüm özgün bir piksel sanatı resmi işler. iPhone, iPad ve Android'de ücretsiz.","get_opening":"Mağaza açılıyor…","get_pick":"Telefonun için indir:","appstore":"App Store'dan indir","play":"Google Play'den indir"}}};
+(function () {
+  let code = "en";
+  for (const l of (navigator.languages || [navigator.language || "en"])) {
+    const c = String(l).toLowerCase().split("-")[0];
+    if (DATA.texts[c]) { code = c; break; }
+  }
+  const t = DATA.texts[code];
+  document.documentElement.lang = code;
+  document.getElementById("intro").textContent = t.get_intro;
+  const stores = [[DATA.appStore, t.appstore, "ios"], [DATA.play, t.play, "android"]];
+  if (window.STORE === "android") stores.reverse();
+  [["store1", stores[0]], ["store2", stores[1]]].forEach(([id, [url, label, kind]]) => {
+    const a = document.getElementById(id); a.href = url; a.textContent = label;
+    if (window.STORE && window.STORE !== kind) a.classList.add("hidden");
+  });
+  // On a phone the store opens by itself; if it did not (or "?stay"), the page shows the right button.
+  document.getElementById("pick").textContent = window.STORE ? t.get_opening : t.get_pick;
+})();
+</script>
+</body>
+</html>
