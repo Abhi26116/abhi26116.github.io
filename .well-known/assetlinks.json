@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.abhishek.stitchstory",
+      "sha256_cert_fingerprints": [
+        "F0:18:6C:8B:2C:D0:55:0C:27:72:20:51:EA:A2:F5:94:02:91:5C:12:F9:00:D6:AA:0C:F5:0D:8B:E1:39:B6:ED",
+        "6A:BD:63:EF:04:78:F9:8D:5E:9E:B0:E1:92:4C:EF:C3:EE:98:30:19:37:94:19:21:0D:A8:BD:9A:CC:32:60:88",
+        "DB:6E:34:F3:AA:B2:37:F7:85:4A:35:9A:D2:8F:98:AD:FE:5A:2C:8E:E5:CF:DA:94:2B:90:6C:1C:2C:29:6A:FF",
+        "FA:61:28:34:AB:F2:A8:9A:05:D9:F4:68:2C:F9:D5:72:B0:EF:E8:A1:96:9A:AE:F1:8C:BA:EB:C3:D6:93:7B:B9"
+      ]
+    }
+  }
+]
