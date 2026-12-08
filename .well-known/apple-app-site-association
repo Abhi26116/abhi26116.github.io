@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "46SSZ8CCPX.com.abhishek.stitchstory"
+        ],
+        "components": [
+          {
+            "/": "/stitch-story/d/*",
+            "comment": "Stitch Story design links"
+          }
+        ]
+      }
+    ]
+  }
+}

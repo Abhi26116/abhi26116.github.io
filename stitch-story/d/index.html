@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stitch Story</title>
+<style>
+  :root { --linen:#F3EADA; --cream:#FFF8EC; --ink:#4A352B; --rose:#DF5286; --wood:#C8975F; --wood-dark:#9C6B3C; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--linen); color:var(--ink);
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+         display:flex; justify-content:center; padding:24px 16px 40px; }
+  main { width:100%; max-width:440px; background:var(--cream); border-radius:28px; padding:28px 22px 26px;
+         box-shadow:0 10px 30px rgba(74,53,43,.18); text-align:center; border:3px dashed rgba(232,154,176,.7); }
+  .logo { font-weight:800; font-size:30px; color:var(--rose); margin:0 0 6px; letter-spacing:.5px; }
+  h1 { font-size:24px; margin:6px 0 4px; }
+  .name { font-size:20px; font-weight:700; margin:14px 0 2px; }
+  .band { font-size:15px; opacity:.75; margin:0 0 10px; }
+  p { font-size:16px; line-height:1.45; margin:8px 0; }
+  canvas { width:min(84vw, 320px); height:min(84vw, 320px); display:block; margin:14px auto 4px; }
+  .button { display:block; width:100%; margin:12px 0 0; padding:16px 14px; border-radius:18px; border:0; font-size:18px;
+            font-weight:700; color:#fff; text-decoration:none; background:var(--rose); box-shadow:0 5px 0 rgba(74,53,43,.18); }
+  .button.wood { background:var(--wood-dark); }
+  .button.light { background:var(--wood); }
+  .howto { font-size:14px; opacity:.8; margin-top:16px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">Stitch Story</div>
+  <h1 id="title"></h1>
+  <canvas id="hoop" width="640" height="640"></canvas>
+  <div class="name" id="name"></div>
+  <div class="band" id="band"></div>
+  <p id="intro"></p>
+  <a class="button" id="open" href="#"></a>
+  <a class="button wood" id="store1" href="#"></a>
+  <a class="button wood" id="store2" href="#"></a>
+  <button class="button light" id="copy" type="button"></button>
+  <p class="howto" id="howto"></p>
+</main>
+<script>
+const DATA = {"colors":{"1":"#3B2A26","2":"#FFFDF7","3":"#9A9590","4":"#D93B3B","5":"#E8608F","6":"#F7A8C4","7":"#F08A2C","8":"#F6C29A","9":"#F5D23A","10":"#A8D45A","11":"#4FA35A","12":"#2E6B45","13":"#2FA7A0","14":"#7CC6EE","15":"#3D6FD1","16":"#2B3A78","17":"#8A5BC9","18":"#C7A8E8","19":"#8B5A35","20":"#C9955E","21":"#BFE8D2","22":"#FFF0A8","23":"#FFD3D3","24":"#AEB9F2","25":"#9FE3EA","26":"#FFCF7A","27":"#F08AE0","28":"#B5C99A","29":"#B5462A","30":"#C99A1E","31":"#6F7A2E","32":"#6B2E55","33":"#D8662A","34":"#5E3B2B","35":"#8E2338","36":"#4E5E2A"},"scheme":"stitchstory","appStore":"https://apps.apple.com/app/id6835775378","play":"https://play.google.com/store/apps/details?id=com.abhishek.stitchstory","texts":{"en":{"title":"A design to stitch","intro":"A friend made this picture in Stitch Story. Stitch it as a puzzle level!","thanks_title":"Your design was stitched!","thanks_intro":"A friend finished your design in Stitch Story. Open the game to see it.","open":"Open in Stitch Story","appstore":"Get it on the App Store","play":"Get it on Google Play","copy":"Copy link","copied":"Copied!","howto":"No game yet? Install Stitch Story (free), then come back and tap Open, or copy this link and use “Paste a link” in the Design Studio.","broken":"This link is broken. Ask your friend to send it again.","difficulty":"Difficulty","band_easy":"Easy","band_normal":"Normal","band_hard":"Hard","band_super_hard":"Super hard","untitled":"A Friend's Design","names":{"1":"Sweet Gift","2":"Happy Day","3":"Cozy Corner","4":"Little Friend","5":"Sunny Smile","6":"For You","7":"Best Friends","8":"Sweet Dreams","9":"Lucky Charm","10":"Tiny Treasure","11":"Spring Joy","12":"Summer Fun","13":"Autumn Leaf","14":"Winter Cheer","15":"Birthday Wish","16":"Thank You","17":"With Love","18":"Good Luck","19":"Get Well Soon","20":"Well Done","21":"Home Sweet Home","22":"Garden Friend","23":"Sea Breeze","24":"Starry Night","25":"Rainbow Day","26":"Tea Time","27":"Cute Pet","28":"Yummy Treat","29":"Happy Holidays","30":"My Masterpiece"}},"hi":{"title":"सिलने के लिए एक डिज़ाइन","intro":"एक दोस्त ने यह तस्वीर Stitch Story में बनाई है। इसे पहेली लेवल की तरह सिलें!","thanks_title":"आपका डिज़ाइन सिल दिया गया!","thanks_intro":"एक दोस्त ने Stitch Story में आपका डिज़ाइन पूरा किया। देखने के लिए गेम खोलें।","open":"Stitch Story में खोलें","appstore":"App Store से लें","play":"Google Play से लें","copy":"लिंक कॉपी करें","copied":"कॉपी हो गया!","howto":"अभी गेम नहीं है? Stitch Story (मुफ़्त) इंस्टॉल करें, फिर वापस आकर खोलें दबाएँ, या यह लिंक कॉपी करके डिज़ाइन स्टूडियो में “लिंक पेस्ट करें” इस्तेमाल करें।","broken":"यह लिंक टूटा हुआ है। दोस्त से फिर से भेजने को कहें।","difficulty":"कठिनाई","band_easy":"आसान","band_normal":"सामान्य","band_hard":"कठिन","band_super_hard":"बहुत कठिन","untitled":"दोस्त का डिज़ाइन","names":{"1":"प्यारा तोहफ़ा","2":"खुशी का दिन","3":"आरामदेह कोना","4":"छोटा दोस्त","5":"धूप सी मुस्कान","6":"आपके लिए","7":"पक्के दोस्त","8":"मीठे सपने","9":"शुभ ताबीज़","10":"छोटा खज़ाना","11":"वसंत की खुशी","12":"गर्मियों की मस्ती","13":"पतझड़ का पत्ता","14":"सर्दियों की रौनक","15":"जन्मदिन की शुभकामना","16":"धन्यवाद","17":"प्यार के साथ","18":"शुभकामनाएँ","19":"जल्दी ठीक हो जाओ","20":"शाबाश","21":"प्यारा घर","22":"बगीचे का दोस्त","23":"समुद्री हवा","24":"तारों भरी रात","25":"इंद्रधनुषी दिन","26":"चाय का समय","27":"प्यारा पालतू","28":"स्वादिष्ट मिठाई","29":"त्योहार मुबारक","30":"मेरी उत्कृष्ट कृति"}},"es":{"title":"Un diseño para bordar","intro":"Un amigo hizo este dibujo en Stitch Story. ¡Bórdalo como un nivel de puzle!","thanks_title":"¡Bordaron tu diseño!","thanks_intro":"Un amigo terminó tu diseño en Stitch Story. Abre el juego para verlo.","open":"Abrir en Stitch Story","appstore":"Descárgalo en App Store","play":"Descárgalo en Google Play","copy":"Copiar enlace","copied":"¡Copiado!","howto":"¿Aún no tienes el juego? Instala Stitch Story (gratis), vuelve y toca Abrir, o copia este enlace y usa “Pegar un enlace” en el Estudio de diseño.","broken":"Este enlace está roto. Pide a tu amigo que lo envíe de nuevo.","difficulty":"Dificultad","band_easy":"Fácil","band_normal":"Normal","band_hard":"Difícil","band_super_hard":"Muy difícil","untitled":"Diseño de un amigo","names":{"1":"Dulce regalo","2":"Día feliz","3":"Rincón acogedor","4":"Pequeño amigo","5":"Sonrisa de sol","6":"Para ti","7":"Mejores amigos","8":"Dulces sueños","9":"Amuleto de la suerte","10":"Pequeño tesoro","11":"Alegría de primavera","12":"Diversión de verano","13":"Hoja de otoño","14":"Alegría de invierno","15":"Deseo de cumpleaños","16":"Gracias","17":"Con cariño","18":"Buena suerte","19":"Que te mejores","20":"¡Bien hecho!","21":"Hogar, dulce hogar","22":"Amigo del jardín","23":"Brisa marina","24":"Noche estrellada","25":"Día de arcoíris","26":"Hora del té","27":"Mascota adorable","28":"Delicia","29":"Felices fiestas","30":"Mi obra maestra"}},"pt":{"title":"Um design para bordar","intro":"Um amigo fez esta imagem no Stitch Story. Borde como um nível de quebra-cabeça!","thanks_title":"Seu design foi bordado!","thanks_intro":"Um amigo terminou seu design no Stitch Story. Abra o jogo para ver.","open":"Abrir no Stitch Story","appstore":"Baixe na App Store","play":"Baixe no Google Play","copy":"Copiar link","copied":"Copiado!","howto":"Ainda não tem o jogo? Instale o Stitch Story (grátis), volte e toque em Abrir, ou copie este link e use “Colar um link” no Estúdio de design.","broken":"Este link está quebrado. Peça ao seu amigo para enviar de novo.","difficulty":"Dificuldade","band_easy":"Fácil","band_normal":"Normal","band_hard":"Difícil","band_super_hard":"Muito difícil","untitled":"Design de um amigo","names":{"1":"Doce presente","2":"Dia feliz","3":"Cantinho aconchegante","4":"Amiguinho","5":"Sorriso de sol","6":"Para você","7":"Melhores amigos","8":"Bons sonhos","9":"Amuleto da sorte","10":"Pequeno tesouro","11":"Alegria da primavera","12":"Diversão de verão","13":"Folha de outono","14":"Alegria de inverno","15":"Desejo de aniversário","16":"Obrigado","17":"Com carinho","18":"Boa sorte","19":"Melhoras","20":"Muito bem","21":"Lar, doce lar","22":"Amigo do jardim","23":"Brisa do mar","24":"Noite estrelada","25":"Dia de arco-íris","26":"Hora do chá","27":"Bichinho fofo","28":"Gostosura","29":"Boas festas","30":"Minha obra-prima"}},"fr":{"title":"Une création à broder","intro":"Un ami a créé cette image dans Stitch Story. Brode-la comme un niveau de puzzle !","thanks_title":"Ta création a été brodée !","thanks_intro":"Un ami a terminé ta création dans Stitch Story. Ouvre le jeu pour la voir.","open":"Ouvrir dans Stitch Story","appstore":"Télécharger dans l'App Store","play":"Disponible sur Google Play","copy":"Copier le lien","copied":"Copié !","howto":"Pas encore le jeu ? Installe Stitch Story (gratuit), reviens et touche Ouvrir, ou copie ce lien et utilise « Coller un lien » dans l'Atelier création.","broken":"Ce lien est cassé. Demande à ton ami de le renvoyer.","difficulty":"Difficulté","band_easy":"Facile","band_normal":"Normal","band_hard":"Difficile","band_super_hard":"Très difficile","untitled":"Création d'un ami","names":{"1":"Doux cadeau","2":"Belle journée","3":"Coin douillet","4":"Petit ami","5":"Sourire ensoleillé","6":"Pour toi","7":"Meilleurs amis","8":"Doux rêves","9":"Porte-bonheur","10":"Petit trésor","11":"Joie du printemps","12":"Plaisirs d'été","13":"Feuille d'automne","14":"Gaieté d'hiver","15":"Vœu d'anniversaire","16":"Merci","17":"Avec amour","18":"Bonne chance","19":"Bon rétablissement","20":"Bravo","21":"Douce maison","22":"Ami du jardin","23":"Brise marine","24":"Nuit étoilée","25":"Jour d'arc-en-ciel","26":"L'heure du thé","27":"Adorable compagnon","28":"Délicieuse gâterie","29":"Joyeuses fêtes","30":"Mon chef-d'œuvre"}},"de":{"title":"Ein Design zum Sticken","intro":"Ein Freund hat dieses Bild in Stitch Story gemacht. Stick es als Rätsel-Level!","thanks_title":"Dein Design wurde gestickt!","thanks_intro":"Ein Freund hat dein Design in Stitch Story fertig gestickt. Öffne das Spiel, um es zu sehen.","open":"In Stitch Story öffnen","appstore":"Im App Store laden","play":"Bei Google Play holen","copy":"Link kopieren","copied":"Kopiert!","howto":"Noch kein Spiel? Installier Stitch Story (kostenlos), komm zurück und tipp auf Öffnen, oder kopier diesen Link und nutz „Link einfügen“ im Design-Studio.","broken":"Dieser Link ist kaputt. Bitte deinen Freund, ihn noch mal zu schicken.","difficulty":"Schwierigkeit","band_easy":"Leicht","band_normal":"Normal","band_hard":"Schwer","band_super_hard":"Sehr schwer","untitled":"Design von Freunden","names":{"1":"Süßes Geschenk","2":"Schöner Tag","3":"Gemütliche Ecke","4":"Kleiner Freund","5":"Sonniges Lächeln","6":"Für dich","7":"Beste Freunde","8":"Süße Träume","9":"Glücksbringer","10":"Kleiner Schatz","11":"Frühlingsfreude","12":"Sommerspaß","13":"Herbstblatt","14":"Winterfreude","15":"Geburtstagswunsch","16":"Danke","17":"Mit Liebe","18":"Viel Glück","19":"Gute Besserung","20":"Gut gemacht","21":"Trautes Heim","22":"Gartenfreund","23":"Meeresbrise","24":"Sternennacht","25":"Regenbogentag","26":"Teezeit","27":"Süßes Haustier","28":"Leckerei","29":"Frohe Feiertage","30":"Mein Meisterwerk"}},"ja":{"title":"ししゅうするデザイン","intro":"友だちがStitch Storyでこの絵を作りました。パズルのレベルとしてししゅうしよう！","thanks_title":"あなたのデザインが完成！","thanks_intro":"友だちがStitch Storyであなたのデザインを完成させました。ゲームを開いて見てね。","open":"Stitch Storyで開く","appstore":"App Storeで入手","play":"Google Playで入手","copy":"リンクをコピー","copied":"コピーしました！","howto":"まだゲームがない？Stitch Story（無料）をインストールして、ここに戻って「開く」をタップ。またはこのリンクをコピーして、デザインスタジオの「リンクをはりつけ」を使ってね。","broken":"このリンクはこわれています。友だちにもう一度送ってもらってね。","difficulty":"むずかしさ","band_easy":"かんたん","band_normal":"ふつう","band_hard":"むずかしい","band_super_hard":"とてもむずかしい","untitled":"友だちのデザイン","names":{"1":"すてきな贈り物","2":"しあわせな日","3":"ほっこりコーナー","4":"小さなお友だち","5":"おひさまスマイル","6":"あなたへ","7":"なかよし","8":"いい夢を","9":"お守り","10":"小さな宝物","11":"春のよろこび","12":"夏のたのしみ","13":"秋の葉っぱ","14":"冬のごきげん","15":"誕生日のねがい","16":"ありがとう","17":"愛をこめて","18":"がんばって","19":"早く元気になってね","20":"よくできました","21":"わが家がいちばん","22":"お庭のなかま","23":"海のそよ風","24":"星空の夜","25":"にじの日","26":"ティータイム","27":"かわいいペット","28":"おいしいおやつ","29":"ハッピーホリデー","30":"わたしの傑作"}},"ko":{"title":"수놓을 디자인","intro":"친구가 Stitch Story에서 이 그림을 만들었어요. 퍼즐 레벨로 수놓아 보세요!","thanks_title":"내 디자인이 완성됐어요!","thanks_intro":"친구가 Stitch Story에서 내 디자인을 완성했어요. 게임을 열어 확인해요.","open":"Stitch Story에서 열기","appstore":"App Store에서 받기","play":"Google Play에서 받기","copy":"링크 복사","copied":"복사했어요!","howto":"아직 게임이 없나요? Stitch Story(무료)를 설치한 뒤 돌아와 열기를 누르거나, 이 링크를 복사해 디자인 스튜디오의 “링크 붙여넣기”를 사용하세요.","broken":"이 링크가 깨졌어요. 친구에게 다시 보내 달라고 해 주세요.","difficulty":"난이도","band_easy":"쉬움","band_normal":"보통","band_hard":"어려움","band_super_hard":"매우 어려움","untitled":"친구의 디자인","names":{"1":"달콤한 선물","2":"행복한 날","3":"아늑한 구석","4":"작은 친구","5":"햇살 미소","6":"너를 위해","7":"단짝 친구","8":"좋은 꿈 꿔","9":"행운의 부적","10":"작은 보물","11":"봄의 기쁨","12":"여름 놀이","13":"가을 낙엽","14":"겨울의 즐거움","15":"생일 소원","16":"고마워","17":"사랑을 담아","18":"행운을 빌어","19":"빨리 나아","20":"잘했어","21":"즐거운 나의 집","22":"정원 친구","23":"바닷바람","24":"별이 빛나는 밤","25":"무지개 날","26":"티타임","27":"귀여운 반려동물","28":"맛있는 간식","29":"즐거운 휴일","30":"나의 걸작"}},"id":{"title":"Desain untuk disulam","intro":"Temanmu membuat gambar ini di Stitch Story. Sulam sebagai level teka-teki!","thanks_title":"Desainmu sudah disulam!","thanks_intro":"Temanmu menyelesaikan desainmu di Stitch Story. Buka game untuk melihatnya.","open":"Buka di Stitch Story","appstore":"Unduh di App Store","play":"Unduh di Google Play","copy":"Salin tautan","copied":"Tersalin!","howto":"Belum punya game-nya? Pasang Stitch Story (gratis), lalu kembali dan ketuk Buka, atau salin tautan ini dan pakai “Tempel tautan” di Studio Desain.","broken":"Tautan ini rusak. Minta temanmu mengirim lagi.","difficulty":"Tingkat","band_easy":"Mudah","band_normal":"Normal","band_hard":"Sulit","band_super_hard":"Sangat sulit","untitled":"Desain Teman","names":{"1":"Hadiah Manis","2":"Hari Bahagia","3":"Sudut Nyaman","4":"Teman Kecil","5":"Senyum Cerah","6":"Untukmu","7":"Sahabat","8":"Mimpi Indah","9":"Jimat Keberuntungan","10":"Harta Mungil","11":"Ceria Musim Semi","12":"Seru Musim Panas","13":"Daun Musim Gugur","14":"Ceria Musim Dingin","15":"Harapan Ulang Tahun","16":"Terima Kasih","17":"Dengan Cinta","18":"Semoga Beruntung","19":"Cepat Sembuh","20":"Kerja Bagus","21":"Rumahku Istanaku","22":"Teman Kebun","23":"Angin Laut","24":"Malam Berbintang","25":"Hari Pelangi","26":"Waktu Minum Teh","27":"Hewan Lucu","28":"Camilan Lezat","29":"Selamat Berlibur","30":"Karya Agungku"}},"tr":{"title":"İşlenecek bir tasarım","intro":"Bir arkadaşın bu resmi Stitch Story'de yaptı. Bir bulmaca seviyesi olarak işle!","thanks_title":"Tasarımın işlendi!","thanks_intro":"Bir arkadaşın tasarımını Stitch Story'de bitirdi. Görmek için oyunu aç.","open":"Stitch Story'de aç","appstore":"App Store'dan indir","play":"Google Play'den indir","copy":"Bağlantıyı kopyala","copied":"Kopyalandı!","howto":"Oyun yok mu? Stitch Story'yi (ücretsiz) yükle, sonra geri gelip Aç'a dokun ya da bu bağlantıyı kopyalayıp Tasarım Stüdyosu'nda “Bağlantı yapıştır”ı kullan.","broken":"Bu bağlantı bozuk. Arkadaşından tekrar göndermesini iste.","difficulty":"Zorluk","band_easy":"Kolay","band_normal":"Normal","band_hard":"Zor","band_super_hard":"Çok zor","untitled":"Bir Arkadaşın Tasarımı","names":{"1":"Tatlı Hediye","2":"Mutlu Gün","3":"Sıcak Köşe","4":"Küçük Dost","5":"Güneşli Gülüş","6":"Senin İçin","7":"En İyi Arkadaşlar","8":"Tatlı Rüyalar","9":"Uğur Tılsımı","10":"Minik Hazine","11":"Bahar Neşesi","12":"Yaz Eğlencesi","13":"Sonbahar Yaprağı","14":"Kış Neşesi","15":"Doğum Günü Dileği","16":"Teşekkürler","17":"Sevgiyle","18":"İyi Şanslar","19":"Geçmiş Olsun","20":"Aferin","21":"Yuva Sıcaklığı","22":"Bahçe Dostu","23":"Deniz Esintisi","24":"Yıldızlı Gece","25":"Gökkuşağı Günü","26":"Çay Saati","27":"Sevimli Evcil Hayvan","28":"Lezzetli İkram","29":"Mutlu Bayramlar","30":"Başyapıtım"}}}};
+const BANDS = ["easy", "normal", "hard", "super_hard"];
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+
+function language() {
+  for (const l of (navigator.languages || [navigator.language || "en"])) {
+    const code = String(l).toLowerCase().split("-")[0];
+    if (DATA.texts[code]) return code;
+  }
+  return "en";
+}
+
+function fromBase64Url(text) {
+  if (!text || text.length % 4 === 1) return null;
+  const bytes = []; let buffer = 0, bits = 0;
+  for (const c of text) {
+    const v = ALPHABET.indexOf(c); if (v < 0) return null;
+    buffer = ((buffer << 6) | v) & 0xFFFFFF; bits += 6;
+    if (bits >= 8) { bits -= 8; bytes.push((buffer >> bits) & 0xFF); }
+  }
+  if ((buffer & ((1 << bits) - 1)) !== 0) return null;
+  return bytes;
+}
+
+function crc16(bytes, count) {
+  let crc = 0xFFFF;
+  for (let i = 0; i < count; i++) {
+    crc ^= bytes[i] << 8;
+    for (let b = 0; b < 8; b++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+  }
+  return crc;
+}
+
+// Mirrors DesignCode.Decode (format 1).
+function decode(code) {
+  const bytes = fromBase64Url(code);
+  if (!bytes || bytes.length < 6) return null;
+  if (crc16(bytes, bytes.length - 2) !== ((bytes[bytes.length - 2] << 8) | bytes[bytes.length - 1])) return null;
+  if (bytes[0] !== 1) return null;
+  const size = bytes[1]; if (size < 8 || size > 32) return null;
+  const flags = bytes[2], k = flags >> 4, mirrored = (flags & 4) !== 0, rle = (flags & 8) !== 0;
+  if (k < 1 || 4 + k > bytes.length - 2) return null;
+  const ids = bytes.slice(4, 4 + k);
+  let bit = (4 + k) * 8; const end = (bytes.length - 2) * 8;
+  const readBit = () => { if (bit >= end) throw 0; const v = (bytes[bit >> 3] >> (7 - (bit & 7))) & 1; bit++; return v; };
+  const read = n => { let v = 0; for (let i = 0; i < n; i++) v = (v << 1) | readBit(); return v; };
+  const readGolomb = () => { let z = 0; while (readBit() === 0) if (++z > 16) throw 0; let v = 1; for (let i = 0; i < z; i++) v = (v << 1) | readBit(); return v - 1; };
+  let b = 1; while ((1 << b) < k + 1) b++;
+  const columns = mirrored ? (size + 1) >> 1 : size, count = size * columns, values = new Array(count);
+  try {
+    if (rle) { let i = 0; while (i < count) { const v = read(b), run = readGolomb() + 1; if (run > count - i) return null; for (let r = 0; r < run; r++) values[i++] = v; } }
+    else for (let i = 0; i < count; i++) values[i] = read(b);
+  } catch (e) { return null; }
+  const cells = new Array(size * size).fill(0);
+  for (let y = 0; y < size; y++) for (let x = 0; x < columns; x++) {
+    const v = values[y * columns + x]; if (v > k) return null;
+    const id = v === 0 ? 0 : ids[v - 1];
+    cells[y * size + x] = id; if (mirrored) cells[y * size + size - 1 - x] = id;
+  }
+  return { size, cells, band: BANDS[flags & 3], nameId: bytes[3] };
+}
+
+function shade(hex, f) {
+  const n = parseInt(hex.slice(1), 16);
+  const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f));
+  return "rgb(" + c.join(",") + ")";
+}
+
+function draw(design) {
+  const canvas = document.getElementById("hoop"), g = canvas.getContext("2d");
+  const W = canvas.width, c = W / 2, ring = W * 0.47, fabric = W * 0.42;
+  g.fillStyle = "#9C6B3C"; g.beginPath(); g.arc(c, c + 6, ring, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#C8975F"; g.beginPath(); g.arc(c, c, ring, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#FBF5EA"; g.beginPath(); g.arc(c, c, fabric, 0, Math.PI * 2); g.fill();
+  const box = fabric * 1.3, cell = box / design.size, x0 = c - box / 2, y0 = c - box / 2;
+  g.lineCap = "round";
+  for (let y = 0; y < design.size; y++) for (let x = 0; x < design.size; x++) {
+    const cx = x0 + (x + 0.5) * cell, cy = y0 + (y + 0.5) * cell, id = design.cells[y * design.size + x];
+    if (!id) { g.fillStyle = "rgba(156,107,60,.18)"; g.beginPath(); g.arc(cx, cy, cell * 0.08, 0, Math.PI * 2); g.fill(); continue; }
+    const hex = DATA.colors[id] || "#808080", r = cell * 0.36;
+    g.lineWidth = cell * 0.3; g.strokeStyle = shade(hex, -0.18);
+    g.beginPath(); g.moveTo(cx - r, cy + r); g.lineTo(cx + r, cy - r); g.stroke();
+    g.strokeStyle = hex;
+    g.beginPath(); g.moveTo(cx - r, cy - r); g.lineTo(cx + r, cy + r); g.stroke();
+    g.lineWidth = cell * 0.08; g.strokeStyle = shade(hex, 0.35);
+    g.beginPath(); g.moveTo(cx - r * 0.6, cy - r * 0.75); g.lineTo(cx + r * 0.2, cy + 0.05 * r); g.stroke();
+  }
+}
+
+(function () {
+  const t = DATA.texts[language()];
+  document.documentElement.lang = language();
+  const hash = decodeURIComponent(location.hash.replace(/^#/, "")).trim();
+  const kind = hash.charAt(0) === "t" ? "t" : "d";
+  const code = hash.replace(/^[dt]/, "").replace(/[^A-Za-z0-9_-].*$/, "");
+  const design = decode(code);
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const android = /Android/i.test(navigator.userAgent);
+  const set = (id, text) => { document.getElementById(id).textContent = text; };
+  set("title", kind === "t" ? t.thanks_title : t.title);
+  set("intro", design ? (kind === "t" ? t.thanks_intro : t.intro) : t.broken);
+  set("howto", t.howto);
+  set("open", t.open); set("copy", t.copy);
+  const stores = [[DATA.appStore, t.appstore], [DATA.play, t.play]];
+  if (android) stores.reverse();
+  [["store1", stores[0]], ["store2", stores[1]]].forEach(([id, [url, label]]) => {
+    const a = document.getElementById(id); a.href = url; a.textContent = label;
+    if ((ios && url === DATA.play) || (android && url === DATA.appStore)) a.classList.add("hidden");
+  });
+  if (!design) { ["open", "copy", "hoop"].forEach(id => document.getElementById(id).classList.add("hidden")); return; }
+  draw(design);
+  set("name", t.names[design.nameId] || t.untitled);
+  set("band", t.difficulty + ": " + t["band_" + design.band]);
+  document.title = (t.names[design.nameId] || t.untitled) + " - Stitch Story";
+  document.getElementById("open").href = DATA.scheme + "://" + kind + "/" + code;
+  document.getElementById("copy").addEventListener("click", () => {
+    const done = () => set("copy", t.copied);
+    if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, () => {});
+    else { const area = document.createElement("textarea"); area.value = location.href; document.body.appendChild(area); area.select(); document.execCommand("copy"); area.remove(); done(); }
+  });
+})();
+</script>
+</body>
+</html>
